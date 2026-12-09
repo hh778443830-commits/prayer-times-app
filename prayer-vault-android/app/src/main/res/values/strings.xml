@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">مواقيت الصلاة</string>
+    <string name="private_space_title">المساحة الخاصة</string>
+    <string name="settings">الإعدادات</string>
+    <string name="refresh">تحديث</string>
+    <string name="next_prayer">الصلاة القادمة</string>
+    <string name="today_times">مواقيت اليوم</string>
+    <string name="location_loading">جارٍ تحديد الموقع...</string>
+    <string name="reminder_title">تذكير</string>
+    <string name="reminder_text">"إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَوْقُوتًا"</string>
+    <string name="footer_note">المواقيت محسوبة تقريبًا حسب موقعك. يُفضّل التحقق من التقويم المحلي.</string>
+    <string name="enter_pin">الدخول الخاص</string>
+    <string name="pin_hint">أدخل الرمز للمتابعة</string>
+    <string name="pin_wrong">رمز غير صحيح</string>
+    <string name="open">فتح</string>
+    <string name="open_in_browser">متصفح</string>
+    <string name="open_app">تطبيق</string>
+    <string name="add_shortcut">+ إضافة</string>
+    <string name="city">المدينة</string>
+    <string name="country">الدولة</string>
+    <string name="method">طريقة الحساب</string>
+    <string name="save">حفظ</string>
+    <string name="cancel">إلغاء</string>
+    <string name="pin_setting">رمز الوصول الخاص</string>
+    <string name="pin_setting_hint">اتركه فارغًا للإبقاء على الرمز الحالي</string>
+    <string name="use_gps">اترك المدينة والدولة فارغتين لاستخدام الموقع التلقائي (GPS).</string>
+    <string name="vault_note">ملاحظة: فتح "تطبيق" يحاول تشغيل التطبيق المثبت على جهازك (إن وُجد). فتح "متصفح" يفتح الموقع داخل التطبيق. لا يمكن لتطبيق عادي إخفاء التطبيقات المثبتة عن نظام أندرويد.</string>
+    <string name="name">الاسم</string>
+    <string name="url">الرابط</string>
+    <string name="package_name_optional">اسم حزمة التطبيق (اختياري)</string>
+    <string name="package_hint">مثال: com.whatsapp</string>
+    <string name="delete">حذف</string>
+    <string name="shortcut_delete_confirm">حذف هذا الاختصار؟</string>
+</resources>

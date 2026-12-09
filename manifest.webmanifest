@@ -1,0 +1,20 @@
+{
+  "name": "مواقيت الصلاة",
+  "short_name": "مواقيت الصلاة",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f8f5",
+  "theme_color": "#1f6a54",
+  "lang": "ar",
+  "dir": "rtl",
+  "description": "مواقيت الصلاة اليومية مع عداد للصلاة القادمة.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

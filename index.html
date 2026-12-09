@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f6a54" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>مواقيت الصلاة</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M12 3c.5 2.8 2.2 4.5 5 5-2.8.5-4.5 2.2-5 5-.5-2.8-2.2-4.5-5-5 2.8-.5 4.5-2.2 5-5Z"/>
+              <path d="M18.5 14c.3 1.7 1.3 2.7 3 3-1.7.3-2.7 1.3-3 3-.3-1.7-1.3-2.7-3-3 1.7-.3 2.7-1.3 3-3Z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="brand-name">مواقيت الصلاة</p>
+            <p class="brand-sub">رفيقك اليومي</p>
+          </div>
+        </div>
+        <button class="icon-btn" id="settingsBtn" aria-label="الإعدادات" title="الإعدادات">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/>
+            <path d="M19 12a7 7 0 0 0-.1-1l2.1-1.6-1.5-2.6-2.5 1a7 7 0 0 0-1.7-1l-.4-2.6h-3l-.4 2.6c-.6.2-1.2.6-1.7 1l-2.5-1-1.5 2.6L5.1 11a7 7 0 0 0 0 2l-2.1 1.6 1.5 2.6 2.5-1c.5.4 1.1.8 1.7 1l.4 2.6h3l.4-2.6c.6-.2 1.2-.6 1.7-1l2.5 1 1.5-2.6L18.9 13c.1-.3.1-.7.1-1Z"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="location-row">
+        <div class="location" id="locationLabel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"/>
+            <circle cx="12" cy="11" r="2.5"/>
+          </svg>
+          <span id="locationText">جارٍ تحديد الموقع...</span>
+        </div>
+        <button class="ghost-btn" id="refreshBtn">تحديث</button>
+      </div>
+
+      <div class="next-prayer-card">
+        <p class="next-label">الصلاة القادمة</p>
+        <h1 class="next-name" id="nextPrayerName">—</h1>
+        <div class="countdown" id="countdown">--:--:--</div>
+        <p class="next-time" id="nextPrayerTime">بعد —</p>
+      </div>
+
+      <div class="date-row">
+        <p class="date-greg" id="gregDate">—</p>
+        <!-- الضغط المتكرر هنا يفتح الدخول المخفي (ميزة خصوصية) -->
+        <button class="date-hijri" id="hijriDateBtn" type="button" title="التاريخ الهجري">—</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="times-card">
+        <div class="section-head">
+          <h2>مواقيت اليوم</h2>
+          <span class="method-badge" id="methodBadge">أم القرى</span>
+        </div>
+        <div class="times-list" id="timesList">
+          <!-- filled by JS -->
+        </div>
+      </section>
+
+      <section class="note-card">
+        <div class="note-icon" aria-hidden="true">☪</div>
+        <div>
+          <p class="note-title">تذكير</p>
+          <p class="note-text" id="noteText">"إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَوْقُوتًا"</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>المواقيت محسوبة تقريبًا حسب موقعك. يُفضّل التحقق من التقويم المحلي.</p>
+    </footer>
+  </div>
+
+  <!-- Settings modal -->
+  <div class="modal-overlay" id="settingsModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-head">
+        <h3 id="settingsTitle">الإعدادات</h3>
+        <button class="icon-btn close-btn" id="closeSettings" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field">
+          <span>المدينة</span>
+          <input type="text" id="cityInput" placeholder="مثال: Riyadh" />
+        </label>
+        <label class="field">
+          <span>الدولة</span>
+          <input type="text" id="countryInput" placeholder="مثال: Saudi Arabia" />
+        </label>
+        <label class="field">
+          <span>طريقة الحساب</span>
+          <select id="methodSelect">
+            <option value="4">أم القرى (مكة)</option>
+            <option value="5">الهيئة المصرية</option>
+            <option value="3">رابطة العالم الإسلامي</option>
+            <option value="2">ISNA (أمريكا الشمالية)</option>
+            <option value="12">فرنسا (UOIF)</option>
+            <option value="13">تركيا (Diyanet)</option>
+          </select>
+        </label>
+        <p class="field-hint">اترك المدينة والدولة فارغتين لاستخدام الموقع التلقائي (GPS).</p>
+        <div class="modal-actions">
+          <button class="primary-btn" id="saveSettings">حفظ وتحديث</button>
+        </div>
+
+        <hr class="divider" />
+        <div class="privacy-note">
+          <p class="privacy-title">الخصوصية</p>
+          <p class="privacy-text">يتم حفظ إعداداتك محليًا على هذا المتصفح فقط. يمكنك أيضًا تعيين رمز خاص للوصول السريع من الإعدادات المتقدمة أدناه.</p>
+          <label class="field">
+            <span>رمز الوصول الخاص (4 أرقام أو أكثر)</span>
+            <input type="password" id="pinInput" placeholder="اتركه كما هو أو غيّره" maxlength="12" />
+          </label>
+          <label class="field">
+            <span>إظهار زر الوصول الخاص في الصفحة</span>
+            <select id="showPrivateBtnSelect">
+              <option value="no">لا (مخفي، يُفتح بالضغط على التاريخ الهجري 5 مرات)</option>
+              <option value="yes">نعم</option>
+            </select>
+          </label>
+          <button class="secondary-btn" id="savePrivacy">حفظ إعدادات الخصوصية</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIN modal -->
+  <div class="modal-overlay" id="pinModal" aria-hidden="true">
+    <div class="modal modal-small" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+      <div class="modal-head">
+        <h3 id="pinTitle">الدخول الخاص</h3>
+        <button class="icon-btn close-btn" id="closePin" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="field-hint" style="margin-top:0">أدخل الرمز للمتابعة.</p>
+        <label class="field">
+          <span>الرمز</span>
+          <input type="password" id="pinEntry" inputmode="numeric" placeholder="••••" />
+        </label>
+        <p class="error-text" id="pinError"></p>
+        <div class="modal-actions">
+          <button class="primary-btn" id="pinSubmit">دخول</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Private workspace -->
+  <div class="modal-overlay" id="privateModal" aria-hidden="true">
+    <div class="modal modal-large" role="dialog" aria-modal="true" aria-labelledby="privateTitle">
+      <div class="modal-head">
+        <div>
+          <h3 id="privateTitle">المساحة الخاصة</h3>
+          <p class="modal-sub">اختصاراتك في مكان واحد</p>
+        </div>
+        <div class="modal-head-actions">
+          <button class="ghost-btn small" id="addShortcutBtn">+ إضافة</button>
+          <button class="icon-btn close-btn" id="closePrivate" aria-label="إغلاق">✕</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="private-warning">
+          <strong>ملاحظة مهمة:</strong> هذه نسخة ويب. بعض المواقع (مثل WhatsApp Web) قد ترفض الفتح داخل الإطار لأسباب أمان من الموقع نفسه؛ في هذه الحالة استخدم زر "فتح في تبويب". ولا يمكن لتطبيق ويب تشغيل تطبيقات الجهاز المثبتة أو إخفاءها.
+        </div>
+        <div class="shortcuts-grid" id="shortcutsGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add shortcut modal -->
+  <div class="modal-overlay" id="addShortcutModal" aria-hidden="true">
+    <div class="modal modal-small" role="dialog" aria-modal="true" aria-labelledby="addShortcutTitle">
+      <div class="modal-head">
+        <h3 id="addShortcutTitle">إضافة اختصار</h3>
+        <button class="icon-btn close-btn" id="closeAddShortcut" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field">
+          <span>الاسم</span>
+          <input type="text" id="shortcutName" placeholder="مثال: Telegram" />
+        </label>
+        <label class="field">
+          <span>الرابط</span>
+          <input type="url" id="shortcutUrl" placeholder="https://..." />
+        </label>
+        <div class="modal-actions">
+          <button class="primary-btn" id="saveShortcut">إضافة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-app viewer -->
+  <div class="viewer-overlay" id="viewerOverlay" aria-hidden="true">
+    <div class="viewer">
+      <div class="viewer-bar">
+        <div class="viewer-title-wrap">
+          <span class="viewer-dot"></span>
+          <span class="viewer-title" id="viewerTitle">—</span>
+        </div>
+        <div class="viewer-actions">
+          <button class="ghost-btn small" id="viewerExternal">فتح في تبويب</button>
+          <button class="icon-btn close-btn" id="closeViewer" aria-label="إغلاق">✕</button>
+        </div>
+      </div>
+      <div class="viewer-body">
+        <div class="viewer-notice" id="viewerNotice">
+          <p>إذا لم يظهر الموقع هنا، فهو غالبًا يمنع العرض داخل إطار. استخدم "فتح في تبويب".</p>
+        </div>
+        <iframe id="viewerFrame" title="عارض المحتوى" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
